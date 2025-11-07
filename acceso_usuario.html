@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inicio de Sesión - BASE DE DATOS PS SOSTENIBILIDAD</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: "Segoe UI", "Poppins", sans-serif;
+      background: #f4f6f8;
+      color: #222;
+      overflow: hidden;
+    }
+
+    /* ======= ENCABEZADO ======= */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      padding: 10px 40px;
+      border-bottom: 4px solid #b71c1c;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 10;
+    }
+    .logo img { height: 90px; width: auto; }
+    .title {
+      flex: 1;
+      text-align: center;
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1.4;
+      color: #000;
+    }
+    .logout-btn {
+      background: #c0392b;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .logout-btn:hover {
+      background: #e74c3c;
+      transform: scale(1.05);
+    }
+
+    /* ======= BARRA AZUL SUPERIOR ======= */
+    .menu-bar {
+      background: #5c8299;
+      height: 110px; /* 🔹 aumentada (antes 70px) */
+      width: 100%;
+      position: fixed;
+      top: 118px; /* justo debajo del encabezado */
+      left: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      z-index: 9;
+    }
+
+    /* ======= CONTENEDOR PRINCIPAL ======= */
+    .main-container {
+      position: absolute;
+      top: 228px; /* 🔹 bajamos 40px más por la nueva altura azul */
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow-y: auto;
+      display: flex;
+      height: calc(100vh - 228px);
+      scroll-behavior: smooth;
+    }
+
+    /* ======= SIDEBAR ======= */
+    .sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #5c8299, #4b6f85);
+    color: white;
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    padding-bottom: 50px;
+    flex-shrink: 0;
+
+    /* 🔹 Estas dos líneas son las que alargan la barra */
+    min-height: 90vh;   /* ocupa toda la altura visible del navegador */
+    height: 100%;        /* asegura que crezca si el contenido es más alto */
+    }
+
+    .sidebar .option {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 10px;
+      width: 90%;
+      border-radius: 10px;
+    }
+    .sidebar .option:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-3px);
+    }
+    .sidebar .option img {
+      width: 45px;
+      height: 45px;
+    }
+    .sidebar .option span {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    /* ======= CONTENIDO PRINCIPAL ======= */
+    .main {
+      flex: 1;
+      background: #eef2f5;
+      padding: 50px 60px;
+      min-height: 100%;
+    }
+    .main h2 {
+      font-weight: 900;
+      font-size: 28px;
+      margin-bottom: 40px;
+      text-align: center;
+      color: #111;
+    }
+
+    /* ======= BOTONES GRANDES ======= */
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      justify-items: center;
+      padding-bottom: 60px;
+    }
+    .big-button {
+      width: 100%;
+      max-width: 320px;
+      height: 120px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid #ddd;
+    }
+    .big-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      border-color: #5486a3;
+    }
+    .big-button img {
+      width: 40px;
+      height: 40px;
+    }
+    .big-button .label {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* ======= SCROLL ======= */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #e0e0e0; }
+    ::-webkit-scrollbar-thumb { background: #5486a3; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- ======= ENCABEZADO ======= -->
+  <div class="topbar">
+    <div class="logo"><img src="Piloto.png" alt="Logo Piloto"></div>
+    <div class="title">
+      BASE DE DATOS PS SOSTENIBILIDAD<br>
+      TERRITORIAL GIRARDOT 2025
+    </div>
+    <button class="logout-btn" id="btnCerrar">▶️ Cerrar sesión</button>
+  </div>
+
+  <!-- ======= BARRA AZUL SUPERIOR (más larga) ======= -->
+  <div class="menu-bar"></div>
+
+  <!-- ======= CONTENEDOR PRINCIPAL ======= -->
+  <div class="main-container">
+    <!-- ======= SIDEBAR ======= -->
+    <aside class="sidebar">
+      <div class="option" data-cmd="panel">
+        <img src="icono_casa.png" alt="Panel">
+        <span>Panel</span>
+      </div>
+      <div class="option" data-cmd="documentos">
+        <img src="icono_documentos.png" alt="Documentos">
+        <span>Documentos</span>
+      </div>
+      <div class="option" data-cmd="info_comunas">
+        <img src="icono_informacion_comunas_2.png" alt="Información comunas">
+        <span>Información comunas</span>
+      </div>
+      <div class="option" data-cmd="verificar_usuarios">
+        <img src="icono_verificacion_2.png" alt="Verificar usuarios">
+        <span>Verificar usuarios</span>
+      </div>
+    </aside>
+
+    <!-- ======= CONTENIDO PRINCIPAL ======= -->
+    <main class="main" id="mainContent">
+      <h2>BIENVENIDO, USUARIO</h2>
+      <div class="actions">
+
+        <div class="big-button" data-cmd="subir_documentos">
+          <img src="icono_subir_documentos.png" alt="Subir documentos">
+          <div class="label">Subir documentos</div>
+        </div>
+        <div class="big-button" data-cmd="generar_informes">
+          <img src="icono_generar_informes.png" alt="Generar informes">
+          <div class="label">Generar informes</div>
+        </div>
+        <div class="big-button" data-cmd="verificar_usuarios_main">
+          <img src="icono_de_verificacion.png" alt="Verificar usuarios">
+          <div class="label">Verificar usuarios</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Funciones simuladas
+    function abrir_panel() { alert("Panel principal"); }
+    function abrir_documentos() { alert("Documentos"); }
+    function abrir_informacion_comunas() { alert("Información comunas"); }
+    function abrir_verificar_usuarios() { alert("Verificar usuarios (menú lateral)"); }
+
+    function abrir_subir_documentos() { alert("Subir documentos"); }
+    function generar_informes() { alert("Generar informes"); }
+    function verificar_usuarios() { alert("Verificación de usuarios (botón principal)"); }
+
+    // Eventos
+    document.querySelectorAll('.sidebar .option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        const cmd = opt.dataset.cmd;
+        if (cmd === 'panel') abrir_panel();
+        else if (cmd === 'documentos') abrir_documentos();
+        else if (cmd === 'info_comunas') abrir_informacion_comunas();
+        else if (cmd === 'verificar_usuarios') abrir_verificar_usuarios();
+      });
+    });
+
+    document.querySelectorAll('.big-button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cmd = btn.dataset.cmd;
+        if (cmd === 'subir_documentos') abrir_subir_documentos();
+        else if (cmd === 'generar_informes') generar_informes();
+        else if (cmd === 'verificar_usuarios_main') verificar_usuarios();
+      });
+    });
+
+    document.getElementById('btnCerrar').addEventListener('click', () => {
+      if (confirm("¿Deseas cerrar sesión?")) {
+        document.body.innerHTML =
+          "<div style='display:flex;align-items:center;justify-content:center;height:100vh;font-size:22px;font-weight:600;'>Sesión cerrada.</div>";
+      }
+    });
+  </script>
+</body>
+</html>

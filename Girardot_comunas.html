@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base de datos PS Sostenibilidad Territorial Girardot 2025</title>
+<style>
+    body {
+        margin: 0;
+        background-color: black;
+        font-family: Arial, sans-serif;
+    }
+
+    /* ===== Barra superior ===== */
+    .barra {
+        background-color: white;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 120px;
+        padding: 0 30px;
+    }
+
+    .barra img {
+        height: 100px;
+    }
+
+    .titulo-principal {
+        text-align: center;
+        font-size: 28px;
+        font-weight: 900;
+        color: black;
+        flex-grow: 1;
+    }
+
+    .redes img {
+        height: 70px;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .redes img:hover {
+        transform: scale(1.1);
+    }
+
+    /* ===== Menú rojo ===== */
+    .barra-menu {
+        background-color: #FF2E2E;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 80px;
+    }
+
+    .barra-menu button {
+        background: none;
+        border: none;
+        color: white;
+        font-weight: bold;
+        font-size: 15px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .barra-menu button:hover,
+    .barra-menu .activo {
+        color: #FF2E2E;
+        background-color: white;
+        padding: 10px 15px;
+        border-radius: 5px;
+    }
+
+    .linea-negra {
+        height: 20px;
+        background-color: black;
+    }
+
+    /* ===== Fondo principal ===== */
+    .contenido {
+        background-color: white;
+        padding-bottom: 50px;
+        background-image: url("fondo.png");
+        background-size: cover;
+        background-attachment: fixed;
+    }
+
+    /* ===== Encabezado ===== */
+    .encabezado {
+        background-color: #0E2431;
+        color: white;
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .encabezado h1 {
+        font-size: 34px;
+        margin-bottom: 10px;
+    }
+
+    .encabezado p {
+        color: #C5D6E2;
+        font-size: 15px;
+    }
+
+    /* ===== Tarjetas ===== */
+    .tarjetas {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        padding: 40px 0;
+    }
+
+    .tarjeta {
+        width: 80%;
+        background-color: white;
+        border: 1px solid #D9E1E8;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .tarjeta-linea {
+        height: 6px;
+        width: 100%;
+    }
+
+    .tarjeta-contenido {
+        display: flex;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 30px;
+    }
+
+    .tarjeta img {
+        width: 250px;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 5px;
+    }
+
+    .texto {
+        flex: 1;
+    }
+
+    .texto h2 {
+        margin: 0 0 10px 0;
+        font-size: 20px;
+        font-weight: 900;
+    }
+
+    .texto p {
+        font-size: 14px;
+        color: #333;
+        line-height: 1.6;
+    }
+
+    .texto small {
+        display: block;
+        color: #555;
+        margin-top: 10px;
+    }
+
+    .btn-vermas {
+        background-color: #007ACC;
+        color: white;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .btn-vermas:hover {
+        opacity: 0.9;
+    }
+
+    /* Corregimientos */
+    .titulo-correg {
+        font-size: 26px;
+        font-weight: 900;
+        color: #1B998B;
+        margin-top: 60px;
+        width: 80%;
+    }
+
+    .extra {
+        margin-top: 10px;
+        color: #444;
+        font-size: 14px;
+        display: none;
+    }
+
+    .footer {
+        text-align: center;
+        background: #0E2431;
+        color: white;
+        padding: 20px;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+
+    <!-- ===== Barra superior ===== -->
+    <div class="barra">
+        <img src="Piloto.png" alt="Logo Piloto">
+        <div class="titulo-principal">BASE DE DATOS PS SOSTENIBILIDAD<br>TERRITORIAL GIRARDOT 2025</div>
+        <div class="redes">
+            <a href="https://twitter.com" target="_blank">
+                <img src="Login.png" alt="Login">
+            </a>
+        </div>
+    </div>
+
+    <div class="barra-menu">
+        <button class="activo">Inicio</button>
+        <button>Conoce el proyecto</button>
+        <button>Quienes somos</button>
+        <button>Comunas</button>
+        <button>Instituciones aliadas</button>
+    </div>
+    <div class="linea-negra"></div>
+
+    <!-- ===== Contenido ===== -->
+    <div class="contenido">
+        <div class="encabezado">
+            <h1>Conoce a Girardot</h1>
+            <p>Descubre la diversidad de nuestras comunas y corregimientos.<br>Elige una opción para explorar su historia, cultura y desarrollo.</p>
+        </div>
+
+        <div class="tarjetas" id="tarjetas-container">
+            <!-- Aquí se insertan las tarjetas dinámicamente -->
+        </div>
+
+        <div class="footer">
+            © 2025 PS Sostenibilidad Territorial Girardot | Todos los derechos reservados
+        </div>
+    </div>
+
+<script>
+    // ===== Datos de comunas y corregimientos =====
+    const comunas = [
+        {
+            nombre: "Comuna 1 - Centro",
+            desc: "Conformado por los barrios San Miguel, Centro, Granada, Sucre, Murillo Toro, Santander, Bogotá, Los Almendros, Blanco, La Magdalena, Bavaria, San Antonio y Miraflores.",
+            detalles: ["En el proyecto: Localidad", "En el proyecto: Infraestructura"],
+            imagen: "comuna1.png",
+            color: "#007ACC",
+            extra: "El Centro es el corazón histórico de Girardot, con arquitectura colonial y plazas emblemáticas que atraen turistas y actividades culturales."
+        },
+        {
+            nombre: "Comuna 2 - Sur",
+            desc: "Conformado por los barrios Puerto Montero, Puerto Cabrera, 10 De Mayo, 20 De Julio, Puerto Monguí, Urb. Tocarema, Santa Mónica, El Divino Niño, Bocas del Bogotá, Parques Bocas del Bogotá, Acacias, Alto de La Cruz, Alto del Rosario, Las Rosas, El Porvenir y Portal De Santa Mónica.",
+            detalles: ["En el proyecto: Cahaicus", "En el proyecto: Participación ciudadana"],
+            imagen: "comuna2.png",
+            color: "#2E8B57",
+            extra: "El Sur combina zonas residenciales y parques comunitarios, fomentando actividades de participación ciudadana y eventos locales."
+        },
+        {
+            nombre: "Comuna 3 - Occidente",
+            desc: "Conformado por los barrios Arrayanes, Esperanza, Quinto Patio, Buenos Aires, Parques de Andalucía, La Colina Campestre, San Luis, Santa Helena, La Colina, Villa Alexander, La Arboleda, Centenario, Cámbulos, Las Mercedes, Gólgota, Meneses, Estación, Gaitán, El Paraíso, Villampiss, El Portal de Los Almendros, Villa Cecilia, Vivisolo I y II (Santa Paula 1), Santa Isabel, La Maravilla, Santa Paula Resort (2), Los Mangos, El Nogal, Guadalquivir, Madeiral El Portal de Los Cauchos y Asocomún.",
+            detalles: ["En el proyecto: Parques", "En el proyecto: Comunidad"],
+            imagen: "comuna3.png",
+            color: "#E67E22",
+            extra: "Occidente es reconocido por sus áreas verdes y senderos ecológicos, ideal para actividades recreativas y eventos culturales al aire libre."
+        },
+        {
+            nombre: "Comuna 4 - Norte",
+            desc: "Conformado por los barrios Tejares Del Norte, Rosa Blanca, Los Rosales, Santa Rita, Alicante, Los Naranjos, Altos del Peñón, Parque Central, Condominio Montana, Esperanza Norte, Madrigal, El Edén, Altos del Chicala, Mi Futuro, Esmeralda III, Bosques del Norte, San Fernando, Juan Pablo II, Diamante, Diamante Popular, Esmeralda, Ciudad Montes, Brisas de Girardot, Zarzuela, La Tatiana, La Cuarenta, El Refugio, Balcones II, Palmeras del Norte, Alcatraz, Portachuelo I y II, Volver A Vivir I y II, Bello Horizonte y Solaris.",
+            detalles: ["En el proyecto: Kendy", "En el proyecto: Espacios verdes"],
+            imagen: "comuna4.png",
+            color: "#16A085",
+            extra: "El Norte se destaca por sus proyectos de urbanismo sostenible y espacios públicos que promueven la educación ambiental y social."
+        },
+        {
+            nombre: "Comuna 5 - Oriente",
+            desc: "Conformado por los barrios Salsipuedes, Santa Fe, Brisas del Bogotá, Obrero, Los Buganbiles, San Jorge, La Magdalena, Villa Paola (La Trinitaria), Villa Yaneth, Magdalena III, La Campiña, La Victoria, Santa María del Peñón, Los Guaduales, El Triunfo, Kennedy, Lagos del Peñón, Villa Kennedy, La Carolina, Santa Lucia, Girasol, Portachuelo, El Cedrito, El Cedro, Villa Olarte y El Peñón.",
+            detalles: ["En el proyecto: Urbanismo", "En el proyecto: Educación"],
+            imagen: "comuna5.png",
+            color: "#8E44AD",
+            extra: "El Oriente combina tradición y modernidad, con iniciativas de educación comunitaria y desarrollo urbano integrado."
+        }
+    ];
+
+    const corregimientos = [
+        {
+            nombre: "Corregimiento 1 - Guabinal",
+            desc: "Zona rural con tradición agrícola y paisajes naturales excepcionales.",
+            detalles: ["Actividades: Agricultura, ganadería, turismo rural."],
+            imagen: "corregimiento1.png",
+            color: "#16A085",
+            extra: "Guabinal se caracteriza por sus fincas productivas y rutas de ecoturismo, ofreciendo experiencias de turismo sostenible y educación ambiental."
+        },
+        {
+            nombre: "Corregimiento 2 - Barzalosa",
+            desc: "Reconocido por sus fincas, balnearios y gastronomía típica.",
+            detalles: ["Actividades: Turismo, recreación y producción artesanal."],
+            imagen: "coreegimiento2.png",
+            color: "#8E44AD",
+            extra: "Barzalosa organiza festivales culturales y tiene senderos ecológicos únicos, promoviendo la cultura local y el turismo rural."
+        }
+    ];
+
+    // ===== Crear tarjetas dinámicamente =====
+    const contenedor = document.getElementById("tarjetas-container");
+
+    function crearTarjeta(item) {
+        const tarjeta = document.createElement("div");
+        tarjeta.className = "tarjeta";
+        tarjeta.innerHTML = `
+            <div class="tarjeta-linea" style="background:${item.color}"></div>
+            <div class="tarjeta-contenido">
+                <img src="${item.imagen}" alt="${item.nombre}">
+                <div class="texto">
+                    <h2 style="color:${item.color}">${item.nombre}</h2>
+                    <p>${item.desc}</p>
+                    <small>${Array.isArray(item.detalles) ? item.detalles.join("<br>") : item.detalles}</small>
+                    <div class="extra">${item.extra}</div>
+                    <button class="btn-vermas" style="background:${item.color}">Ver más ➜</button>
+                </div>
+            </div>
+        `;
+        const boton = tarjeta.querySelector(".btn-vermas");
+        const extra = tarjeta.querySelector(".extra");
+        boton.addEventListener("click", () => {
+            const visible = extra.style.display === "block";
+            extra.style.display = visible ? "none" : "block";
+            boton.textContent = visible ? "Ver más ➜" : "Ver menos ⬅️";
+        });
+        contenedor.appendChild(tarjeta);
+    }
+
+    comunas.forEach(crearTarjeta);
+
+    // Título Corregimientos
+    const tituloCorreg = document.createElement("div");
+    tituloCorreg.className = "titulo-correg";
+    tituloCorreg.textContent = "🌄 Corregimientos";
+    contenedor.appendChild(tituloCorreg);
+
+    corregimientos.forEach(crearTarjeta);
+</script>
+</body>
+</html>

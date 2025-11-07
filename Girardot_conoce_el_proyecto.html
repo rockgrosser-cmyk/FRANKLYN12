@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Base de datos PS Sostenibilidad Territorial Girardot 2025</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    /* ===== Fondo general ===== */
+    html {
+      background: url("fondo.png") no-repeat center top fixed;
+      background-size: cover;
+    }
+
+    body {
+      background-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* ===== Barra blanca ===== */
+    .barra {
+      background-color: white;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 60px;
+    }
+
+    .barra img {
+      height: 100px;
+    }
+
+    .titulo {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 900;
+      color: black;
+      line-height: 1.3;
+    }
+
+    /* ===== Barra roja ===== */
+    .menu {
+      background-color: #ff2e2e;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 80px;
+    }
+
+    .menu button {
+      background: none;
+      border: none;
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .menu button:hover,
+    .menu button.active {
+      color: #ff2e2e;
+      background-color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+    }
+
+    /* ===== Franja negra debajo de la barra roja ===== */
+    .franja-negra {
+      background-color: black;
+      height: 40px;
+      width: 100%;
+    }
+
+    /* ===== Contenido ===== */
+    .contenido {
+      background-color: white;
+      padding: 50px 0;
+      min-height: 100vh;
+    }
+
+    .seccion {
+      max-width: 1200px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .seccion h2 {
+      background-color: #2f746e;
+      color: white;
+      padding: 30px;
+      font-size: 26px;
+      border-radius: 8px;
+    }
+
+    .seccion img {
+      width: 80%;
+      max-width: 900px;
+      margin: 30px 0;
+      border-radius: 10px;
+    }
+
+    .seccion p {
+      font-size: 16px;
+      color: #333;
+      line-height: 1.6;
+      margin: 20px auto;
+      width: 85%;
+      text-align: justify;
+    }
+
+    /* ===== Dos columnas ===== */
+    .columnas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 50px 0;
+      gap: 50px;
+    }
+
+    .columna {
+      background-color: #fff;
+      flex: 1 1 450px;
+      max-width: 500px;
+      text-align: left;
+    }
+
+    .columna h3 {
+      color: #003366;
+      font-size: 18px;
+      margin-bottom: 15px;
+      font-weight: 900;
+    }
+
+    .columna ul {
+      list-style-type: disc;
+      margin-left: 20px;
+    }
+
+    .columna ul li {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    /* ===== Redes sociales ===== */
+    .redes {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin: 50px 0 30px;
+    }
+
+    .redes img {
+      width: 45px;
+      height: auto;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .redes img:hover {
+      transform: scale(1.2);
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    /* ===== Responsivo ===== */
+    @media (max-width: 768px) {
+      .menu {
+        gap: 20px;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px;
+      }
+
+      .barra {
+        flex-direction: column;
+        height: auto;
+        text-align: center;
+      }
+
+      .titulo {
+        font-size: 20px;
+        margin-top: 10px;
+      }
+
+      .seccion img {
+        width: 95%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ===== Barra blanca superior ===== -->
+  <header class="barra">
+    <img src="Piloto.png" alt="Logo Piloto">
+    <div class="titulo">
+      BASE DE DATOS PS SOSTENIBILIDAD<br>
+      TERRITORIAL GIRARDOT 2025
+    </div>
+    <a href="https://twitter.com" target="_blank">
+      <img src="Login.png" alt="Login">
+    </a>
+  </header>
+
+  <!-- ===== Barra roja ===== -->
+  <nav class="menu">
+    <button class="active" onclick="activar(this)">Inicio</button>
+    <button onclick="activar(this)">Conoce el proyecto</button>
+    <button onclick="activar(this)">Quiénes somos</button>
+    <button onclick="activar(this)">Comunas</button>
+    <button onclick="activar(this)">Instituciones aliadas</button>
+  </nav>
+
+  <!-- ===== Franja negra ===== -->
+  <div class="franja-negra"></div>
+
+  <!-- ===== Contenido ===== -->
+  <section class="contenido">
+    <div class="seccion">
+      <h2>Conoce acerca de nuestro proyecto</h2>
+
+      <img src="Bosque.png" alt="Imagen del proyecto">
+
+      <p>
+        Plataforma para la gestión y consulta de información geoespacial para el desarrollo sostenible de Girardot.
+        El Proyecto “Sembrando Futuro” busca fortalecer las capacidades tecnológicas de jóvenes en comunidades rurales,
+        brindando formación gratuita en programación y herramientas digitales. A través de alianzas estratégicas,
+        buscamos reducir brechas digitales y generar nuevas oportunidades de empleo.
+      </p>
+
+      <div class="columna" style="margin: 50px auto; max-width: 900px; text-align: justify;">
+        <h3 style="text-align: center;">🎯 Objetivo General</h3>
+        <p>
+          Dinamizar escenarios de sensibilización e interacción social de orden institucional y territorial con incidencia en el desarrollo de las Comunas del Municipio de Girardot y su área de influencia, con la participación de las organizaciones: comunitarias, productivas, gubernamentales y académicas, donde se promuevan acciones sostenibles de orden socio cultural, socio económico y socio ambiental, en sectores subnormales y de valor, que conduzcan al bienestar de las comunidades y su territorio.
+        </p>
+      </div>
+
+      <div class="columnas">
+        <div class="columna">
+          <h3>📌 Objetivos Específicos</h3>
+          <ul>
+            <li>Recopilar datos ambientales, sociales y económicos.</li>
+            <li>Facilitar el análisis de indicadores de sostenibilidad.</li>
+            <li>Apoyar la toma de decisiones estratégicas.</li>
+            <li>Promover participación ciudadana informada.</li>
+            <li>Generar reportes y visualizaciones interactivas.</li>
+          </ul>
+        </div>
+
+        <div class="columna">
+          <h3>👥 Público Objetivo</h3>
+          <p>
+            Entidades gubernamentales locales, investigadores, estudiantes,
+            organizaciones no gubernamentales y ciudadanos interesados en el futuro de Girardot.
+          </p>
+
+          <h3>📅 Etapa Actual</h3>
+          <p>Fase de Desarrollo y Recopilación Inicial (2024–2025).</p>
+        </div>
+      </div>
+
+      <p>
+        Para conocer más acerca de nuestro proyecto, por favor visita nuestras redes sociales,
+        las cuales se encuentran abajo de esta descripción.
+      </p>
+
+      <div class="redes">
+        <a href="https://facebook.com" target="_blank"><img src="tu-face.png" alt="Facebook"></a>
+        <a href="https://instagram.com" target="_blank"><img src="tu-ig.png" alt="Instagram"></a>
+        <a href="https://web.whatsapp.com" target="_blank"><img src="tu-wsap.png" alt="WhatsApp"></a>
+        <a href="https://twitter.com" target="_blank"><img src="tutir.png" alt="Twitter"></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 PS Sostenibilidad Territorial Girardot
+  </footer>
+
+  <script>
+    function activar(boton) {
+      document.querySelectorAll(".menu button").forEach(b => b.classList.remove("active"));
+      boton.classList.add("active");
+    }
+  </script>
+</body>
+</html>

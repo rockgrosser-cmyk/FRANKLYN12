@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio de Sesión - Base de Datos PS Sostenibilidad Territorial Girardot 2025</title>
+  <style>
+    /* Estilos generales */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #E0E1E2;
+    }
+
+    /* Barra blanca superior */
+    .barra {
+      background-color: white;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      justify-content: space-between;
+    }
+
+    .barra img {
+      height: 100px;
+    }
+
+    .titulo {
+      font-family: 'Arial Black', sans-serif;
+      font-size: 24px;
+      color: #000;
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    /* Línea roja y negra */
+    .barra-roja {
+      background-color: #E53935;
+      height: 50px;
+    }
+
+    .linea-negra {
+      background-color: #1B1B1B;
+      height: 20px;
+    }
+
+    /* Contenedor login */
+    .login-frame {
+      position: relative;
+      background-color: white;
+      width: 400px;
+      margin: 80px auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .barra-login {
+      background-color: #5486A3;
+      height: 20px;
+    }
+
+    .login-logo {
+      margin-top: 20px;
+    }
+
+    .login-logo img {
+      width: 150px;
+      height: 100px;
+    }
+
+    .titulo-login {
+      font-family: 'Arial Black', sans-serif;
+      color: #333;
+      font-size: 22px;
+      margin: 10px 0 25px 0;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin-left: 40px;
+      font-size: 12px;
+      color: #333;
+    }
+
+    input {
+      width: calc(100% - 80px);
+      margin: 5px 40px 15px 40px;
+      padding: 10px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    #mensaje-error {
+      color: red;
+      font-size: 12px;
+      height: 16px;
+    }
+
+    button {
+      width: calc(100% - 80px);
+      margin: 20px 40px 10px 40px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: bold;
+      color: white;
+      background-color: #00BFA6;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #00a38f;
+    }
+
+    .links {
+      font-size: 10px;
+      color: #777;
+      margin: 15px 0;
+    }
+
+    /* Panel después de iniciar sesión */
+    .panel {
+      display: none;
+      text-align: center;
+      padding: 100px;
+      background-color: white;
+      height: calc(100vh - 190px);
+    }
+
+    .panel h1 {
+      font-family: 'Arial Black', sans-serif;
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .cerrar {
+      background-color: #E53935;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .cerrar:hover {
+      background-color: #c62828;
+    }
+
+    /* Botón regresar */
+    .btn-regresar {
+      position: absolute;
+      top: 10px;
+      left: 1px;
+      font-size: 28px;
+      width: 60px;
+      font-weight: bold;
+      background-color: white;
+      color: #2C3E50;
+      border: none;
+      cursor: pointer;
+      padding: 4px 10px;
+      transition: color 0.2s;
+    }
+
+    .btn-regresar:hover {
+      color: #1A5276;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <div class="barra">
+    <img src="Piloto.png" alt="Logo Piloto" />
+    <div class="titulo">BASE DE DATOS PS SOSTENIBILIDAD<br>TERRITORIAL GIRARDOT 2025</div>
+    <div style="width:100px"></div>
+  </div>
+
+  <div class="barra-roja"></div>
+  <div class="linea-negra"></div>
+
+  <!-- Login -->
+  <div class="login-frame" id="login-box">
+    <div class="barra-login"></div>
+
+    <!-- Botón regresar -->
+    <button class="btn-regresar" onclick="irAtras()">←</button>
+
+    <div class="login-logo">
+      <img src="Login.png" alt="Login Logo" />
+    </div>
+    <div class="titulo-login">Bienvenido</div>
+
+    <label for="usuario">Usuario</label>
+    <input type="text" id="usuario" placeholder="Ingrese su usuario" />
+
+    <label for="contrasena">Contraseña</label>
+    <input type="password" id="contrasena" placeholder="Ingrese su contraseña" />
+
+    <div id="mensaje-error"></div>
+
+    <button onclick="validarLogin()">Iniciar Sesión</button>
+
+    <div class="links">Términos y Condiciones • Política de Privacidad</div>
+  </div>
+
+  <!-- Paneles -->
+  <div class="panel" id="panel-upc">
+    <h1>👩‍🎓 Panel de Usuario UPC</h1>
+    <button class="cerrar" onclick="cerrarSesion()">Cerrar Sesión</button>
+  </div>
+
+  <div class="panel" id="panel-normal">
+    <h1>👤 Panel de Usuario Normal</h1>
+    <button class="cerrar" onclick="cerrarSesion()">Cerrar Sesión</button>
+  </div>
+
+  <div class="panel" id="panel-admin">
+    <h1>🛠️ Panel del Administrador</h1>
+    <button class="cerrar" onclick="cerrarSesion()">Cerrar Sesión</button>
+  </div>
+
+  <script>
+    const usuarios = {
+      "upc": { password: "upc123", rol: "UPC" },
+      "usuario": { password: "user123", rol: "Normal" },
+      "admin": { password: "admin123", rol: "Administrador" }
+    };
+
+    function validarLogin() {
+      const usuario = document.getElementById("usuario").value.trim();
+      const contrasena = document.getElementById("contrasena").value.trim();
+      const mensajeError = document.getElementById("mensaje-error");
+
+      if (usuarios[usuario] && usuarios[usuario].password === contrasena) {
+        const rol = usuarios[usuario].rol;
+        alert(`Bienvenido, ${rol}`);
+        document.getElementById("login-box").style.display = "none";
+
+        if (rol === "UPC") document.getElementById("panel-upc").style.display = "block";
+        else if (rol === "Normal") document.getElementById("panel-normal").style.display = "block";
+        else if (rol === "Administrador") document.getElementById("panel-admin").style.display = "block";
+      } else {
+        mensajeError.textContent = "⚠️ Usuario o contraseña incorrectos";
+      }
+    }
+
+    function cerrarSesion() {
+      document.getElementById("panel-upc").style.display = "none";
+      document.getElementById("panel-normal").style.display = "none";
+      document.getElementById("panel-admin").style.display = "none";
+      document.getElementById("login-box").style.display = "block";
+      document.getElementById("mensaje-error").textContent = "";
+      document.getElementById("usuario").value = "";
+      document.getElementById("contrasena").value = "";
+    }
+
+    function irAtras() {
+      window.history.back(); // Regresa a la página anterior
+    }
+  </script>
+</body>
+</html>

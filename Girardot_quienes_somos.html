@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Base de Datos PS Sostenibilidad Territorial Girardot 2025</title>
+    <style>
+        /* ===== RESETEO Y CONFIGURACIÓN GENERAL ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: black;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* ===== BARRA SUPERIOR ===== */
+        .barra {
+            background-color: white;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+        }
+
+        .logo img {
+            height: 110px;
+        }
+
+        .titulo {
+            text-align: center;
+            font-family: "Arial Black", sans-serif;
+            font-size: 26px;
+            color: black;
+            font-weight: bold;
+            line-height: 1.3;
+        }
+
+        .login img {
+            height: 70px;
+            width: 90px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .login img:hover {
+            transform: scale(1.1);
+        }
+
+        /* ===== MENÚ ROJO ===== */
+        .barra-menu {
+            background-color: #FF2E2E;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            height: 50px;
+        }
+
+        .barra-menu button {
+            background: none;
+            border: none;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .barra-menu button:hover,
+        .barra-menu button.activo {
+            background-color: white;
+            color: #FF2E2E;
+            border-radius: 5px;
+        }
+
+        /* ===== LÍNEA NEGRA ===== */
+        .linea-negra {
+            height: 20px;
+            background-color: black;
+        }
+
+        /* ===== SECCIONES PRINCIPALES ===== */
+        .contenido {
+            background-color: #0B1E2D;
+            padding: 80px 0;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        section {
+            margin-bottom: 100px;
+        }
+
+        .titulo-seccion {
+            font-size: 30px;
+            margin-bottom: 10px;
+            color: white;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .subtitulo {
+            font-size: 15px;
+            color: #B0C4D4;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease 0.2s;
+        }
+
+        /* ===== TARJETAS ===== */
+        .tarjetas {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .tarjeta {
+            background-color: #132C3E;
+            border: 1px solid #1F3E53;
+            border-radius: 12px;
+            width: 250px;
+            height: 320px;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 0 0 rgba(0,0,0,0);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .tarjeta img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .tarjeta img:hover {
+            transform: scale(1.1);
+        }
+
+        .nombre {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .desc {
+            color: #B8D1E0;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        /* ===== EFECTOS DE SCROLL ===== */
+        .visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .barra {
+                flex-direction: column;
+                height: auto;
+                padding: 20px;
+                text-align: center;
+            }
+
+            .barra-menu {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding: 10px;
+            }
+
+            .tarjetas {
+                gap: 20px;
+            }
+
+            .tarjeta {
+                width: 200px;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== BARRA SUPERIOR ===== -->
+    <div class="barra">
+        <div class="logo">
+            <img src="Piloto.png" alt="Logo Piloto">
+        </div>
+        <div class="titulo">
+            BASE DE DATOS PS SOSTENIBILIDAD<br>
+            TERRITORIAL GIRARDOT 2025
+        </div>
+        <div class="login">
+            <a href="https://twitter.com" target="_blank">
+                <img src="Login.png" alt="Login">
+            </a>
+        </div>
+    </div>
+
+    <!-- ===== MENÚ ===== -->
+    <div class="barra-menu">
+        <button class="activo">Inicio</button>
+        <button>Conoce el proyecto</button>
+        <button>Quienes somos</button>
+        <button>Comunas</button>
+        <button>Instituciones aliadas</button>
+    </div>
+
+    <!-- ===== LÍNEA NEGRA ===== -->
+    <div class="linea-negra"></div>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <div class="contenido">
+
+        <!-- SECCIÓN DOCENTES -->
+        <section id="docentes">
+            <h2 class="titulo-seccion">Conoce a Nuestro Equipo Docente</h2>
+            <p class="subtitulo">Impulsados por la pasión y la experiencia, construimos el futuro.</p>
+
+            <div class="tarjetas">
+                <div class="tarjeta">
+                    <img src="hombre.png" alt="Ing. Benito">
+                    <div class="nombre">Ing. Benito</div>
+                    <div class="desc">Docente experto en frontend con 4 años de experiencia.</div>
+                </div>
+                <div class="tarjeta">
+                    <img src="Mujer.png" alt="Ing. Sofía">
+                    <div class="nombre">Ing. Sofía</div>
+                    <div class="desc">Investigadora y docente con 5 años de experiencia.</div>
+                </div>
+                <div class="tarjeta">
+                    <img src="hombre.png" alt="Ing. Carlos">
+                    <div class="nombre">Ing. Carlos</div>
+                    <div class="desc">Desarrollador backend y mentor académico.</div>
+                </div>
+                <div class="tarjeta">
+                    <img src="Mujer.png" alt="Ing. Luisa">
+                    <div class="nombre">Ing. Luisa</div>
+                    <div class="desc">Docente experta en inteligencia artificial.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN ESTUDIANTES -->
+        <section id="estudiantes">
+            <h2 class="titulo-seccion">Estudiantes Colaboradores</h2>
+            <p class="subtitulo">Jóvenes talentos que contribuyen con innovación y creatividad.</p>
+
+            <div class="tarjetas">
+                <div class="tarjeta">
+                    <img src="Mujer.png" alt="Laura Gómez">
+                    <div class="nombre">Laura Gómez</div>
+                    <div class="desc">Practicante de diseño UX/UI.</div>
+                </div>
+                <div class="tarjeta">
+                    <img src="hombre.png" alt="Andrés Pérez">
+                    <div class="nombre">Andrés Pérez</div>
+                    <div class="desc">Desarrollador junior backend.</div>
+                </div>
+                <div class="tarjeta">
+                    <img src="Mujer.png" alt="Camila Torres">
+                    <div class="nombre">Camila Torres</div>
+                    <div class="desc">Asistente de investigación.</div>
+                </div>
+                <div class="tarjeta">
+                    <img src="hombre.png" alt="David Ruiz">
+                    <div class="nombre">David Ruiz</div>
+                    <div class="desc">Estudiante de Data Science.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script>
+        // Efecto scroll suave en elementos
+        const secciones = document.querySelectorAll('.titulo-seccion, .subtitulo, .tarjeta');
+
+        const mostrarElemento = () => {
+            const scrollY = window.scrollY + window.innerHeight;
+            secciones.forEach(el => {
+                if (el.getBoundingClientRect().top + window.scrollY < scrollY - 50) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', mostrarElemento);
+        mostrarElemento(); // Para los elementos visibles desde el inicio
+
+        // Activar botón del menú
+        const botones = document.querySelectorAll('.barra-menu button');
+        botones.forEach(boton => {
+            boton.addEventListener('click', () => {
+                botones.forEach(b => b.classList.remove('activo'));
+                boton.classList.add('activo');
+            });
+        });
+    </script>
+</body>
+</html>
